@@ -59,8 +59,8 @@ const readdirGlobGitignore = async ( glob: string | string[], options?: Options 
       const ignoreDirents = dirents.filter ( dirent => dirent.isFile () && ignoreFiles.includes ( dirent.name ) );
       if ( !ignoreDirents.length ) return;
       const folderPath = ignoreDirents[0].path;
-      const filesNames = ignoreDirents.map ( dirent => dirent.name );
-      const ignore = await getIgnoreAt ( folderPath, filesNames, forcedPaths );
+      const fileNames = ignoreDirents.map ( dirent => dirent.name );
+      const ignore = await getIgnoreAt ( folderPath, fileNames, forcedPaths );
       if ( !ignore ) return;
       ignores.push ( ignore );
     }

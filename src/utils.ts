@@ -47,11 +47,11 @@ const globExplode = ( glob: string ): [paths: string[], glob: string] => {
 
 };
 
-const getIgnoreAt = async ( folderPath: string, filesNames: string[], forcedPaths: string[] = [] ): Promise<Ignore | undefined> => {
+const getIgnoreAt = async ( folderPath: string, fileNames: string[], forcedPaths: string[] = [] ): Promise<Ignore | undefined> => {
 
-  if ( !filesNames.length ) return;
+  if ( !fileNames.length ) return;
 
-  const filesPaths = filesNames.map ( fileName => path.join ( folderPath, fileName ) );
+  const filesPaths = fileNames.map ( fileName => path.join ( folderPath, fileName ) );
   const filesContents = await Promise.all ( filesPaths.map ( filePath => fs.readFile ( filePath, 'utf8' ).catch ( () => '' ) ) );
   const filesContentsValid = filesContents.filter ( Boolean );
 
